@@ -1,0 +1,31 @@
+# Environments & secrets
+.venv/
+venv/
+.env
+*.local
+
+# Local databases & clusters
+.pgdata/
+*.db
+*.sqlite
+*.sqlite3
+
+# Large raw & regenerable order-level exports (rebuilt by scripts/run_all.py)
+data/raw/*.csv
+data/processed/
+data/exports/fact_orders_sla.csv
+tableau/data/fact_orders_sla.csv
+
+# Python packaging & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# OS & IDE
+.DS_Store
+.vscode/
+.idea/

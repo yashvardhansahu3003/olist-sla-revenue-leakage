@@ -1,0 +1,11 @@
+anomaly_id,anomaly_code,table_name,severity,affected_rows,resolution_rule
+1,NULL_DELIVERY_TS_DELIVERED,core.fact_orders,WARNING,8,Flagged as delivery_timestamp_status = delivered_missing_timestamp; excluded from SLA delay calculations.
+2,NON_DELIVERED_WITH_DELIVERY_TS,core.fact_orders,WARNING,6,Flagged as non_delivered_with_timestamp; excluded from SLA evaluation unless status = delivered.
+3,NULL_DELIVERY_TS_ALL,core.fact_orders,INFO,2965,Classified by lifecycle status (canceled/unavailable vs in_transit_or_open vs missing_timestamp).
+4,ORPHAN_ORDERS_NO_ITEMS,core.fact_orders,WARNING,775,Retained in fact_orders with has_items_flag = FALSE and is_sla_eval_eligible = FALSE.
+5,ORPHAN_ORDERS_NO_PAYMENTS,core.fact_orders,WARNING,1,Retained in fact_orders with has_payments_flag = FALSE; left-joined safely to payments_agg.
+6,ORPHAN_ORDERS_NO_REVIEWS,core.fact_orders,INFO,768,Retained in fact_orders with has_review_flag = FALSE; excluded from review hypothesis sample.
+7,ORPHAN_PRODUCT_CATEGORIES,core.dim_product_category,INFO,3,"Mapped missing English translations (pc_gamer, portateis_cozinha_e_preparadores_de_alimentos, unknown) via fallback dictionary."
+8,MULTI_ROW_SPLIT_PAYMENTS,core.fact_order_payments_agg,INFO,2961,Aggregated multi-sequential payment rows to 1 row per order_id using CTE + window rank to eliminate item-join revenue fan-out.
+9,MULTI_REVIEW_ORDERS,core.fact_order_reviews,INFO,547,Deduplicated multi-review orders to latest canonical review per order_id using ROW_NUMBER() window function.
+10,UNMATCHED_CUSTOMER_GEO_ZIPS,core.dim_customers,INFO,158,Retained customer state/city; flagged geo_matched_flag = FALSE where zip prefix absent from geolocation.

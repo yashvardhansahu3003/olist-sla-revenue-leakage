@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<workbook source-build="2024.1.0 (20241.24.0312.1422)" source-platform="mac" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <preferences>
+    <preference name="ui.encoding.shelf.height" value="24" />
+    <preference name="ui.shelf.height" value="26" />
+  </preferences>
+  <datasources>
+    <datasource caption="Regional &amp; State SLA KPIs" inline="true" name="federated.state_kpis" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="agg_state_kpis.csv" name="textscan.federated.state_kpis">
+            <connection class="textscan" directory="data" filename="agg_state_kpis.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.federated.state_kpis" name="agg_state_kpis.csv" table="[agg_state_kpis.csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="string" name="customer_region" ordinal="0" />
+            <column datatype="string" name="customer_state" ordinal="1" />
+            <column datatype="integer" name="evaluated_orders" ordinal="2" />
+            <column datatype="real" name="total_revenue_brl" ordinal="3" />
+            <column datatype="integer" name="severe_breach_orders" ordinal="4" />
+            <column datatype="real" name="severe_breach_revenue_brl" ordinal="5" />
+            <column datatype="real" name="severe_breach_rate_pct" ordinal="6" />
+            <column datatype="real" name="on_time_rate_pct" ordinal="7" />
+            <column datatype="real" name="five_star_non_breach_pct" ordinal="8" />
+            <column datatype="real" name="five_star_severe_breach_pct" ordinal="9" />
+            <column datatype="real" name="avg_delivery_days" ordinal="10" />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype="string" name="[customer_region]" role="dimension" type="nominal" />
+      <column datatype="string" name="[customer_state]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[evaluated_orders]" role="measure" type="quantitative" />
+      <column datatype="real" name="[total_revenue_brl]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[severe_breach_orders]" role="measure" type="quantitative" />
+      <column datatype="real" name="[severe_breach_revenue_brl]" role="measure" type="quantitative" />
+      <column datatype="real" name="[severe_breach_rate_pct]" role="measure" type="quantitative" />
+      <column datatype="real" name="[on_time_rate_pct]" role="measure" type="quantitative" />
+      <column datatype="real" name="[five_star_non_breach_pct]" role="measure" type="quantitative" />
+      <column datatype="real" name="[five_star_severe_breach_pct]" role="measure" type="quantitative" />
+      <column datatype="real" name="[avg_delivery_days]" role="measure" type="quantitative" />
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+    </datasource>
+    <datasource caption="SLA Delay Dose-Response" inline="true" name="federated.dose_response" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="hypothesis_dose_response.csv" name="textscan.federated.dose_response">
+            <connection class="textscan" directory="data" filename="hypothesis_dose_response.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.federated.dose_response" name="hypothesis_dose_response.csv" table="[hypothesis_dose_response.csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="string" name="delay_bucket" ordinal="0" />
+            <column datatype="integer" name="orders" ordinal="1" />
+            <column datatype="real" name="share_of_orders_pct" ordinal="2" />
+            <column datatype="real" name="five_star_share_pct" ordinal="3" />
+            <column datatype="real" name="one_star_share_pct" ordinal="4" />
+            <column datatype="real" name="mean_review_score" ordinal="5" />
+            <column datatype="real" name="revenue_brl" ordinal="6" />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype="string" name="[delay_bucket]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[orders]" role="measure" type="quantitative" />
+      <column datatype="real" name="[share_of_orders_pct]" role="measure" type="quantitative" />
+      <column datatype="real" name="[five_star_share_pct]" role="measure" type="quantitative" />
+      <column datatype="real" name="[one_star_share_pct]" role="measure" type="quantitative" />
+      <column datatype="real" name="[mean_review_score]" role="measure" type="quantitative" />
+      <column datatype="real" name="[revenue_brl]" role="measure" type="quantitative" />
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+    </datasource>
+    <datasource caption="Monthly SLA &amp; Revenue Trends" inline="true" name="federated.monthly_trends" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="agg_monthly_trends.csv" name="textscan.federated.monthly_trends">
+            <connection class="textscan" directory="data" filename="agg_monthly_trends.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.federated.monthly_trends" name="agg_monthly_trends.csv" table="[agg_monthly_trends.csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="date" name="purchase_month" ordinal="0" />
+            <column datatype="integer" name="evaluated_orders" ordinal="1" />
+            <column datatype="real" name="total_revenue_brl" ordinal="2" />
+            <column datatype="real" name="severe_breach_revenue_brl" ordinal="3" />
+            <column datatype="real" name="on_time_rate_pct" ordinal="4" />
+            <column datatype="real" name="severe_breach_rate_pct" ordinal="5" />
+            <column datatype="real" name="avg_delivery_days" ordinal="6" />
+            <column datatype="real" name="five_star_share_pct" ordinal="7" />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype="date" name="[purchase_month]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[evaluated_orders]" role="measure" type="quantitative" />
+      <column datatype="real" name="[total_revenue_brl]" role="measure" type="quantitative" />
+      <column datatype="real" name="[severe_breach_revenue_brl]" role="measure" type="quantitative" />
+      <column datatype="real" name="[on_time_rate_pct]" role="measure" type="quantitative" />
+      <column datatype="real" name="[severe_breach_rate_pct]" role="measure" type="quantitative" />
+      <column datatype="real" name="[avg_delivery_days]" role="measure" type="quantitative" />
+      <column datatype="real" name="[five_star_share_pct]" role="measure" type="quantitative" />
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+    </datasource>
+    <datasource caption="Third-Party Seller SLA Risk" inline="true" name="federated.seller_risk" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="agg_seller_risk.csv" name="textscan.federated.seller_risk">
+            <connection class="textscan" directory="data" filename="agg_seller_risk.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.federated.seller_risk" name="agg_seller_risk.csv" table="[agg_seller_risk.csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="string" name="seller_id" ordinal="0" />
+            <column datatype="string" name="seller_state" ordinal="1" />
+            <column datatype="string" name="seller_region" ordinal="2" />
+            <column datatype="integer" name="evaluated_orders" ordinal="3" />
+            <column datatype="integer" name="severe_breach_orders" ordinal="4" />
+            <column datatype="real" name="severe_breach_rate_pct" ordinal="5" />
+            <column datatype="real" name="at_risk_revenue_brl" ordinal="6" />
+            <column datatype="real" name="cumulative_at_risk_rev_pct" ordinal="7" />
+            <column datatype="integer" name="risk_rank" ordinal="8" />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype="string" name="[seller_id]" role="dimension" type="nominal" />
+      <column datatype="string" name="[seller_state]" role="dimension" type="nominal" />
+      <column datatype="string" name="[seller_region]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[evaluated_orders]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[severe_breach_orders]" role="measure" type="quantitative" />
+      <column datatype="real" name="[severe_breach_rate_pct]" role="measure" type="quantitative" />
+      <column datatype="real" name="[at_risk_revenue_brl]" role="measure" type="quantitative" />
+      <column datatype="real" name="[cumulative_at_risk_rev_pct]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[risk_rank]" role="measure" type="quantitative" />
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Regional At-Risk Revenue">
+      <table>
+        <view>
+          <datasources>
+            <datasource name="federated.state_kpis" />
+          </datasources>
+          <datasource-dependencies datasource="federated.state_kpis">
+            <column name="[none:customer_region:nk]" />
+            <column name="[sum:severe_breach_revenue_brl:qk]" />
+            <column name="[none:customer_state:nk]" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <panes>
+          <pane>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.state_kpis].[none:customer_region:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.state_kpis].[none:customer_state:nk]</rows>
+        <cols>[federated.state_kpis].[sum:severe_breach_revenue_brl:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="SLA Breach vs 5-Star Cliff">
+      <table>
+        <view>
+          <datasources>
+            <datasource name="federated.dose_response" />
+          </datasources>
+          <datasource-dependencies datasource="federated.dose_response">
+            <column name="[none:delay_bucket:nk]" />
+            <column name="[sum:five_star_share_pct:qk]" />
+            <column name="[sum:one_star_share_pct:qk]" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <panes>
+          <pane>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.dose_response].[sum:one_star_share_pct:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.dose_response].[sum:five_star_share_pct:qk]</rows>
+        <cols>[federated.dose_response].[none:delay_bucket:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Monthly SLA Breach Trend">
+      <table>
+        <view>
+          <datasources>
+            <datasource name="federated.monthly_trends" />
+          </datasources>
+          <datasource-dependencies datasource="federated.monthly_trends">
+            <column name="[tqr:purchase_month:ok]" />
+            <column name="[sum:severe_breach_rate_pct:qk]" />
+            <column name="[sum:severe_breach_revenue_brl:qk]" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <panes>
+          <pane>
+            <mark class="Line" />
+            <encodings>
+              <color column="[federated.monthly_trends].[sum:severe_breach_revenue_brl:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.monthly_trends].[sum:severe_breach_rate_pct:qk]</rows>
+        <cols>[federated.monthly_trends].[tqr:purchase_month:ok]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Seller Risk Pareto">
+      <table>
+        <view>
+          <datasources>
+            <datasource name="federated.seller_risk" />
+          </datasources>
+          <datasource-dependencies datasource="federated.seller_risk">
+            <column name="[none:seller_region:nk]" />
+            <column name="[none:seller_id:nk]" />
+            <column name="[sum:at_risk_revenue_brl:qk]" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <panes>
+          <pane>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.seller_risk].[none:seller_region:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.seller_risk].[sum:at_risk_revenue_brl:qk]</rows>
+        <cols>[federated.seller_risk].[none:seller_id:nk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Olist SLA &amp; Revenue Leakage Executive Dashboard">
+      <size maxheight="900" maxwidth="1400" minheight="900" minwidth="1400" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="10000" id="2" type-v2="text" w="100000" x="0" y="0">
+            <formatted-text>
+              <run bold="true" fontsize="14">Olist Marketplace SLA &amp; Revenue Leakage | R$ 856,025.20 At-Risk Revenue | -51.94 pp 5-Star Drop (&gt;3d Breach, p &lt; 0.01)</run>
+            </formatted-text>
+          </zone>
+          <zone h="45000" id="3" name="Regional At-Risk Revenue" w="50000" x="0" y="10000" />
+          <zone h="45000" id="4" name="SLA Breach vs 5-Star Cliff" w="50000" x="50000" y="10000" />
+          <zone h="45000" id="5" name="Monthly SLA Breach Trend" w="50000" x="0" y="55000" />
+          <zone h="45000" id="6" name="Seller Risk Pareto" w="50000" x="50000" y="55000" />
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+</workbook>

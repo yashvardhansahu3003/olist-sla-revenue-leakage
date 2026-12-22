@@ -1,0 +1,7 @@
+delay_bucket,orders,share_of_orders_pct,five_star_share_pct,one_star_share_pct,mean_review_score,revenue_brl
+Early (<= -4d),83458,87.1,62.85,6.51,4.303,13296015.67
+On-Time (-3 to 0d),5985,6.25,54.12,8.07,4.112,882795.04
+Minor Breach (1 to 3d),1852,1.93,33.15,25.11,3.291,292276.57
+Severe (4 to 7d),1748,1.82,14.07,58.58,2.103,313006.69
+Severe (8 to 14d),1446,1.51,6.85,70.61,1.671,263297.67
+Extreme (15+ d),1335,1.39,7.19,68.99,1.724,245403.99

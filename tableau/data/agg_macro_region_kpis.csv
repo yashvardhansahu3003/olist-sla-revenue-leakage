@@ -1,0 +1,6 @@
+customer_region,evaluated_orders,late_orders_any,severe_breach_orders,total_revenue_brl,total_gmv_brl,total_freight_brl,late_any_revenue_brl,severe_breach_revenue_brl,on_time_rate_pct,severe_breach_rate_pct,share_of_national_at_risk_rev_pct
+Southeast,66193,4048,2823,9961875.44,8647339.39,1315884.95,683432.68,498902.32,93.88,4.26,58.28
+Northeast,9044,1150,899,1822936.49,1497083.78,326218.97,240010.70,191872.86,87.28,9.94,22.41
+South,13813,815,565,2238736.35,1901794.11,336733.34,131089.50,93239.50,94.10,4.09,10.89
+Center-West,5624,367,253,996303.65,846956.70,149734.42,60679.53,42205.06,93.47,4.50,4.93
+North,1796,154,124,401374.38,327074.95,74264.12,35796.71,29805.46,91.43,6.90,3.48
